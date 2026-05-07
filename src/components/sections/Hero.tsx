@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import SplitText from '../ui/SplitText.jsx';
+import SplitText from '../ui/SplitText';
 import { FiArrowRight, FiMail } from 'react-icons/fi';
 import { Link } from 'react-scroll';
 import LogoLoop from '../ui/LogoLoop';

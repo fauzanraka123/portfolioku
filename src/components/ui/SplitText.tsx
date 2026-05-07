@@ -1,12 +1,29 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, FC, ElementType } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+// @ts-ignore
 import { SplitText as GSAPSplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
 
-gsap.registerPlugin(ScrollTrigger, GSAPSplitText, useGSAP);
+gsap.registerPlugin(ScrollTrigger, GSAPSplitText);
 
-const SplitText = ({
+interface SplitTextProps {
+  text: string;
+  className?: string;
+  delay?: number;
+  duration?: number;
+  ease?: string;
+  splitType?: 'chars' | 'words' | 'lines' | string;
+  from?: gsap.TweenVars;
+  to?: gsap.TweenVars;
+  threshold?: number;
+  rootMargin?: string;
+  textAlign?: 'left' | 'center' | 'right' | 'justify';
+  tag?: ElementType;
+  onLetterAnimationComplete?: () => void;
+}
+
+const SplitText: FC<SplitTextProps> = ({
   text,
   className = '',
   delay = 50,
@@ -18,10 +35,10 @@ const SplitText = ({
   threshold = 0.1,
   rootMargin = '-100px',
   textAlign = 'center',
-  tag = 'p',
+  tag: Tag = 'p',
   onLetterAnimationComplete
 }) => {
-  const ref = useRef(null);
+  const ref = useRef<any>(null);
   const animationCompletedRef = useRef(false);
   const onCompleteRef = useRef(onLetterAnimationComplete);
   const [fontsLoaded, setFontsLoaded] = useState(false);
@@ -69,8 +86,8 @@ const SplitText = ({
             : `+=${marginValue}${marginUnit}`;
       const start = `top ${startPct}%${sign}`;
 
-      let targets;
-      const assignTargets = self => {
+      let targets: any;
+      const assignTargets = (self: any) => {
         if (splitType.includes('chars') && self.chars.length) targets = self.chars;
         if (!targets && splitType.includes('words') && self.words.length) targets = self.words;
         if (!targets && splitType.includes('lines') && self.lines.length) targets = self.lines;
@@ -85,7 +102,7 @@ const SplitText = ({
         wordsClass: 'split-word',
         charsClass: 'split-char',
         reduceWhiteSpace: false,
-        onSplit: self => {
+        onSplit: (self: any) => {
           assignTargets(self);
           const tween = gsap.fromTo(
             targets,
@@ -145,25 +162,21 @@ const SplitText = ({
     }
   );
 
-  const renderTag = () => {
-    const style = {
-      textAlign,
-      overflow: 'hidden',
-      display: 'inline-block',
-      whiteSpace: 'normal',
-      wordWrap: 'break-word',
-      willChange: 'transform, opacity'
-    };
-    const classes = `split-parent ${className}`;
-    const Tag = tag || 'p';
-
-    return (
-      <Tag ref={ref} style={style} className={classes}>
-        {text}
-      </Tag>
-    );
+  const style: React.CSSProperties = {
+    textAlign,
+    overflow: 'hidden',
+    display: 'inline-block',
+    whiteSpace: 'normal',
+    wordWrap: 'break-word',
+    willChange: 'transform, opacity'
   };
-  return renderTag();
+  const classes = `split-parent ${className}`;
+
+  return (
+    <Tag ref={ref} style={style} className={classes}>
+      {text}
+    </Tag>
+  );
 };
 
 export default SplitText;
