@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
 /* 
   Anda bisa menambahkan custom utility atau overriding style di sini,
   sebelum menggunakan library komponen dari Reactbits.

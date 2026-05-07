@@ -1,8 +1,8 @@
 export default function Contact() {
   return (
     <div className="max-w-2xl mx-auto space-y-8">
-      <section className="border border-slate-200 dark:border-slate-800 p-10 rounded-xl">
-        <h2 className="text-2xl font-bold mb-6">[Contact Form]</h2>
+      <section className="bg-white/70 dark:bg-slate-800/50 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 p-10 rounded-3xl shadow-xl">
+        <h2 className="text-2xl font-bold mb-6">Contact Me</h2>
         <p className="text-slate-500 mb-6">Hubungi saya untuk diskusi project, kolaborasi, atau sekadar menyapa.</p>
         
         <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
