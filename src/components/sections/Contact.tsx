@@ -9,7 +9,6 @@ const Contact = () => {
     message: ''
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,7 +150,7 @@ const Contact = () => {
                     exit={{ opacity: 0, height: 0 }}
                     className="flex items-center gap-2 text-red-500 text-sm font-medium pt-2"
                   >
-                    <FiAlertCircle /> {errorMessage}
+                    <FiAlertCircle /> Gagal mengirim pesan. Silakan coba lagi.
                   </motion.div>
                 )}
               </AnimatePresence>

@@ -7,6 +7,8 @@ export interface Repo {
   html_url: string;
   stargazers_count: number;
   language: string;
+  homepage: string | null;
+  forks_count: number;
 }
 
 export function useGithubRepos(username: string, limit?: number) {
